@@ -91,16 +91,30 @@ RSS URLの記載がないソースはRSS未提供。年次レポートは公開�
 - 頻度: 週1回確認
 - 備考: 2026-06-07〜06-09 に3日連続「更新なし」のため毎日→週1回に変更（B-003採用、2026-06-10）。速報性不要の調査データであり数日遅れは許容
 
+### 国内エンタープライズ AI 導入事例
+- URL（PR TIMES・生成AI キーワード）: https://prtimes.jp/topics/keywords/生成AI
+- URL（クラウド Watch）: https://cloud.watch.impress.co.jp/
+- RSS URL（クラウド Watch）: https://cloud.watch.impress.co.jp/data/rss/1.0/clw/feed.rdf
+- URL（EnterpriseZine）: https://enterprisezine.jp/
+- 検索キーワード（WebSearch用）: `生成AI 導入 工数削減 <当年>` / `生成AI 適用 効果 発表 <当年>`
+- 取得方法: RSS（クラウド Watch）→ WebFetch（PR TIMES・EnterpriseZine）→ WebSearch
+- 注目点: 国内企業の生成AI・AIエージェント導入のうち、定量成果（工数削減率・開発期間の短縮・ROI）と発表主体・発表日を一次で確かめられるもの
+- 頻度: 毎日確認
+- 備考: B-036採用（2026-12-13）。`ai-tools.md` は「定量成果を伴うエンタープライズAI導入事例」を最重要の関心に挙げているが、国内事例の定点が無かった（実例: 9/15 のソニー銀行 × 富士通の勘定系開発への適用は、登録ソースのどれからも出なかった）。広域の WebSearch は SEO まとめ記事しか返さず、定点の代わりにならない。
+  提案時（9/15）は3ホストともゲートウェイ拒否だったが、2026-12-13 の `curl` ではすべて 200 だった（クラウド Watch の RSS は `application/xml`）。WebFetch での取得は次のセッションで確かめる。
+  載せるのは、発表主体と発表日を一次（企業のプレスリリース）で確かめられた事例に限る。数値の無い「導入しました」だけの発表と、まとめ記事のスニペットにしか無い数値は載せない。
+
 ### モデル API 料金（主要4社）
 - URL（OpenAI）: https://developers.openai.com/api/docs/pricing （B-028採用、2026-10-19）
   - 退役: https://developers.openai.com/api/docs/deprecations （B-028採用、2026-10-19）
 - URL（Anthropic）: https://platform.claude.com/docs/en/about-claude/pricing （B-034採用、2026-10-19）
   - 退役期限: https://platform.claude.com/docs/en/about-claude/model-deprecations （B-043採用、2026-10-19）
   - 新モデル・破壊的変更・課金変更: https://platform.claude.com/docs/en/release-notes/overview （B-044採用、2026-10-19）
-- URL（Google）: https://ai.google.dev/gemini-api/docs/pricing
-  - 単価・新機能: https://ai.google.dev/gemini-api/docs/changelog （B-029採用、2026-10-19）
-  - 廃止期限: https://ai.google.dev/gemini-api/docs/deprecations （B-041採用、2026-10-19）
-- URL（xAI）: https://docs.x.ai/developers/models （B-042採用、2026-10-21）
+- URL（Google）: https://aistudio.google.com/docs/pricing （B-048採用、2026-12-13。旧 `ai.google.dev/gemini-api/docs/pricing` は 301 で転送される）
+  - 単価・新機能: https://aistudio.google.com/docs/changelog （B-029採用、2026-10-19。URL は B-048採用で差し替え）
+  - 廃止期限: https://aistudio.google.com/docs/deprecations （B-041採用、2026-10-19。URL は B-048採用で差し替え）
+  - 単価（Vertex AI 側・併用）: https://cloud.google.com/model-garden/pricing （B-048採用、2026-12-13）
+- URL（xAI）: https://docs.grok.com/developers/models （B-049採用、2026-12-13。旧 `docs.x.ai/developers/models` は 301 で転送される）
 - 検索キーワード（WebSearch用）: `OpenAI API pricing change 2026` / `Anthropic Claude API pricing 2026` / `Gemini API pricing update 2026` / `xAI Grok API pricing 2026` / `LLM API price cut 2026`
 - 取得方法: 4社とも WebFetch（一次）→ 失敗時 WebSearch（B-028・B-034採用、2026-10-19。xAI は B-042採用、2026-10-21）
 - 注目点: ティア別の入力・出力単価、キャッシュ単価、値下げ/値上げ、モデル退役に伴う単価改定
@@ -116,6 +130,9 @@ RSS URLの記載がないソースはRSS未提供。年次レポートは公開�
 
   一次に届かない日の値の裏取りは、複数の二次スニペットの突き合わせと `.last-check-state.md` の旧単価との整合確認で行う（B-028・B-034採用、2026-10-19）。二次情報が割れた場合は `fetch-flow.md` の併記ルールに従う
   リリースノート／changelog は、`.last-check-state.md` に前回記録した最新エントリの日付（その日付を含む）以降を、項目（箇条書き）単位で列挙させ、日付ごとの項目数を前回と突き合わせる。同じ日付の項目数が増えていたら差分として扱う。本文版（`.md`・`.md.txt`）があるページは curl で取って数える。米国の前日午後に載った項目は翌朝の回収になるので、狙いは当日検出ではなく翌日の確実な回収である。廃止期限の確定は deprecations ページで行う（B-041）（B-031採用、2026-10-20。旧 B-030 の料金・廃止ページの全節列挙は見送り）
+  **2026-11-03 に Google の3ページが `aistudio.google.com/docs/` 配下へ 301 で移った**（B-048採用、2026-12-13）。上の備考にある「Google（`ai.google.dev`）」「2026-08-03 に `curl` 200 を確認」は旧ホストの記録である。転送先は 2026-12-12 まで許可ドメイン外で、単価と廃止日の一次確認が40日止まっていた。2026-12-13 に `aistudio.google.com` を許可ドメインに追加し、`curl` で3ページとも 200 / `text/markdown` を確かめた。転送先は Markdown をそのまま返すので `curl` で取り、changelog は `## ` の日付見出しごとに項目数を数える。**WebFetch での取得は次のセッションで確かめる。** 届かなければ `fetch-flow.md` どおり切り分ける。**採用後の最初のセッションは、11/3 以降の changelog と廃止ページを読み直す。**
+  Vertex AI 側の料金ページは `cloud.google.com/vertex-ai/generative-ai/pricing` から 301 を2回経て `cloud.google.com/model-garden/pricing` へ移っている（2026-12-13 `curl` 200）。aistudio が読めない日の単価の代替一次に使う。Gemini API と Vertex AI は単価が一致しないことがあるので、どちらの値かを書く。
+  **2026-12-01 に xAI のモデル一覧が `docs.grok.com` へ 301 で移った**（B-049採用、2026-12-13）。上の備考にある「xAI（`docs.x.ai`）」「2026-10-19 にゲートウェイ拒否が解消した」は旧ホストの記録である。2026-12-13 に `docs.grok.com` を許可ドメインに追加し、`curl` 200 を確かめた。WebFetch での取得は次のセッションで確かめる。
 
 ### Google Cloud ブログ（AI・機械学習）
 - URL: https://cloud.google.com/blog/products/ai-machine-learning/
@@ -161,9 +178,67 @@ RSS URLの記載がないソースはRSS未提供。年次レポートは公開�
 
 ### TLDR AI（週次スイープ）
 - URL: https://tldr.tech/ai
-- 取得方法: WebSearch
+- URL（号別）: `https://tldr.tech/ai/YYYY-MM-DD`（平日発行。例: https://tldr.tech/ai/2026-12-11 ）
+- 取得方法: curl（号別 URL を直近7日分）→ 失敗時 WebSearch（B-047採用、2026-12-13）
 - 注目点: 92万人購読の日刊AIニュースレター。取りこぼし検知に有用
 - 頻度: 週1回。直近7日分の見出しを通読し、`.last-check-state.md` に未収録の項目を catch-up 収録する（B-008採用、2026-10-19）
+- 備考: WebSearch では号が引けない週が続いた（10/27・12/7 など）。号別ページは `curl` で 200（約8〜9万バイト）が返り、`<h3>` 見出しを抜き出せば足りる。土日と米国の祝日は号が無く 404 になるので、障害として記録しない。収録するときは見出しの元記事（一次）を確かめる（B-047採用、2026-12-13）
+
+### 主要クラウド4社の IR 決算ページ
+- URL（Microsoft）: https://www.microsoft.com/en-us/investor/earnings/default
+- URL（Alphabet）: https://abc.xyz/investor/
+- URL（Amazon）: https://ir.aboutamazon.com/quarterly-results/default.aspx
+- URL（Meta）: https://investor.atmeta.com/
+- 検索キーワード（WebSearch用）: `<社名> <四半期> <年> earnings results cloud revenue capex` / `Nvidia <四半期> results data center revenue`
+- 取得方法: WebFetch（IR 一次）→ WebSearch。Nvidia・Apple・SEC の提出書類は WebSearch
+- 注目点: クラウド事業の売上と成長率（Azure / Google Cloud / AWS）、AI 関連の売上と利用者数（M365 Copilot の有料シート数など）、設備投資の実績と見通し
+- 頻度: 1月・4月・7月・10月の決算発表週は毎日確認。それ以外の時期は確認しない
+- 備考: B-007採用（2026-12-13）。定点が無いため、決算日を WebSearch で拾ってから都度 IR ページを探していた。
+  2026-12-13 実測（`curl`）: Microsoft は 200。Alphabet・Amazon・Meta は HTTP 403（オリジン403）。`curl` の 403 は WebFetch の可否を代表しないので、まず WebFetch を試す（10/31 は `ir.aboutamazon.com` に WebFetch で届いた）。届かなければ WebSearch で2系統以上の一致を取り、`fetch-flow.md` の併記ルールに従う。
+  `investor.nvidia.com`・`nvidianews.nvidia.com`・`www.sec.gov`・`www.globenewswire.com` は許可ドメイン外（ゲートウェイ拒否）で、復旧チェックの対象にしない。
+  決算日は各社が数週間前に告知する。決算月の初めに4社の発表日を WebSearch で確かめ、`.last-check-state.md` に残す。
+
+### JDLA（日本ディープラーニング協会）
+- URL（ニュース一覧）: https://www.jdla.org/news/
+- RSS URL: https://www.jdla.org/feed/
+- URL（C認証）: https://www.jdla.org/ai-governance/certification/
+- 検索キーワード（WebSearch用）: `JDLA C認証 AIガバナンス 2026` / `日本ディープラーニング協会 認証 2026`
+- 取得方法: RSS → WebFetch → WebSearch
+- 注目点: AI ガバナンス認証（C認証）の取得企業と制度改定、G検定・E資格の変更、ガイドラインと提言の公開
+- 頻度: 週1回確認
+- 備考: B-023採用（2026-12-13）。未登録だったため、8/4 運用開始の C認証を6日遅れで捕捉した。国内の制度・認証系の定点は、ほかに総務省 情報通信白書（年次）しか無い。
+  提案時（8/10）は `www.jdla.org` がゲートウェイ拒否だったが、2026-12-13 の `curl` ではニュース一覧・C認証ページ・RSS（`application/rss+xml`）とも 200 だった。WebFetch での取得は次のセッションで確かめる。
+  試験の日程やイベントの告知は載せない。制度・認証・ガイドラインに限る。
+
+### サービス廃止・移行告知（クラウド・モデルベンダー）
+- URL（AWS・Bedrock のモデルライフサイクル）: https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html
+- URL（AWS・発表）: https://aws.amazon.com/blogs/aws/ （RSS: https://aws.amazon.com/blogs/aws/feed/ ）
+- URL（Microsoft・Foundry のモデル退役）: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirements
+- URL（Google Cloud・Vertex AI の廃止）: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/deprecations
+- URL（OpenAI・ヘルプセンター）: https://help.openai.com/ （退役・移行の FAQ。例: https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq ）
+- 検索キーワード（WebSearch用）: `<ベンダー> service retirement migration announcement <月> 2026` / `Amazon Bedrock maintenance mode end of support 2026` / `ChatGPT feature retirement FAQ 2026`
+- 取得方法: WebFetch → WebSearch
+- 注目点: サービスと機能の提供終了、新規受付の停止（maintenance mode）、移行先と移行期限
+- 頻度: 週1回確認
+- 備考: B-024採用（2026-12-13）。この種の告知はプレスリリースではなくドキュメントの改訂として出るので、ニュースの見出しにならない（実例: 7/30 の Bedrock Agents Classic の maintenance mode 移行を12日遅れ、12/11 のカスタム GPT 退役を当日に捕捉した）。
+  モデル API の退役期限（OpenAI・Anthropic・Gemini）は「モデル API 料金（主要4社）」項の退役ページで毎日見ている。本項はサービスと機能の側を見る。
+  2026-12-13 実測（`curl`）: 上の URL はすべて 200。提案時（8/11）は `docs.aws.amazon.com` がゲートウェイ拒否だったが、現在は届く。旧 `cloud.google.com/vertex-ai/generative-ai/docs/deprecations` は 301 で `docs.cloud.google.com` へ、旧 `learn.microsoft.com/en-us/azure/ai-foundry/…` は 301 で `/azure/foundry/…` へ転送される。
+  Learn のページは `<meta name="updated_at">` が動いた週だけ本文を読む。OpenAI のヘルプセンターは一覧が無いので、WebSearch（`site:help.openai.com retirement`）で新しい FAQ を探す。
+  見つけた期限は `output-style.md`「今後の期限と再確認」の節に入れる。
+
+### AI 開発ツールのセキュリティ開示
+- URL（Anthropic・協調開示の公開台帳）: https://red.anthropic.com/2026/cvd/ （年が変わったらパスの年を改める）
+- URL（Anthropic・Trust Center）: https://trust.anthropic.com/
+- URL（検証ベンダー）: https://www.hacktron.ai/blog ・ https://www.air.security/
+- 検索キーワード（WebSearch用）: `Claude Code OR Codex OR Copilot vulnerability disclosure <月> 2026` / `AI coding agent security advisory CVE <月> 2026` / `MCP server supply chain attack <月> 2026` / `<推論基盤ベンダー> security incident <月> 2026`
+- 取得方法: WebFetch（上の URL）→ WebSearch（2系統以上の一致で構成する）
+- 注目点: コーディングエージェントとエージェント連携基盤（MCP・スキル・プラグイン）の脆弱性と侵害、CVE 番号、修正版、連携済みアカウントや設定ファイル経由の情報露出、推論委託先の侵害
+- 頻度: 週1回確認
+- 備考: B-040採用（2026-12-13）。`ai-tools.md` は「組織に導入できるかどうか（セキュリティ）」を関心に挙げているのに、セキュリティの定点が1件も無かった。登録ソース外の検索や GIGAZINE 経由で、5〜19日遅れの捕捉が続いていた。
+  2026-12-13 実測（`curl`）: 上の URL は 200（`hacktron.ai` は 307 で `www.hacktron.ai` へ転送される。`www.hacktron.ai` は同日に許可ドメインへ追加した）。
+  `github.com/<org>/<repo>/security/advisories` と `github.com/advisories` は `curl` では 403 だが、`github.com` は WebFetch で読めることがある。まず WebFetch を試す。
+  `www.vulncheck.com`・`apiiro.com`・`orca.security` は許可ドメイン外（ゲートウェイ拒否）なので、WebSearch で読む。
+  載せるのは、製品名・影響範囲・修正状況を一次か2系統以上の二次で確かめられたものに限る。更新タグは `[セキュリティ]` を付ける。
 
 ## 年次レポート（公開時期に合わせて確認）
 
