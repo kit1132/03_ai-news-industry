@@ -19,6 +19,7 @@
 
 ## 既知の取得障害
 
+- 富士通（`global.fujitsu`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-18 / 最終確認 2026-12-18）→ 回避策: なし（AI-Driven SAP Delivery の定量成果はクラウド Watch のみ。WebSearch でもプレスリリースを特定できず見送り）
 - Grafana Labs（`grafana.com`）: ゲートウェイ拒否（WebFetch ENOTFOUND → `curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-14 / 最終確認 2026-12-14）→ 回避策: Publickey の記事と Hugging Face のモデルカード（`huggingface.co/grafanalabs/o11y-1-flash`）で代替
 - LINE WORKS（`line-works.com`）: ゲートウェイ拒否（WebFetch ENOTFOUND → `curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-13 / 最終確認 2026-12-13）→ 回避策: WebSearch の公式告知スニペットで代替（AiStudio の新料金プラン）
 - Tom's Hardware（`www.tomshardware.com`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-13 / 最終確認 2026-12-13）→ 回避策: なし（SpaceX Colossus 3 の元記事。TLDR AI の要約1系統しか無く、採録を見送った）
