@@ -69,7 +69,7 @@
 - Artificially Intimidating（`artificiallyintimidating.com`）: ゲートウェイ拒否（WebFetch ENOTFOUND → `curl` exit 56 で分類。初出 2026-10-12 / 最終確認 2026-10-12）→ 回避策: WebSearch のスニペットで代替
 - MarkTechPost（`www.marktechpost.com`）: ゲートウェイ拒否（WebFetch ENOTFOUND → `curl` exit 56 で分類。初出 2026-10-12 / 最終確認 2026-10-12）→ 回避策: WebSearch のスニペットで代替（Microsoft Decision-1）
 - The Hacker News（`thehackernews.com`）: ゲートウェイ拒否（WebFetch ENOTFOUND → `curl` exit 56 で分類。初出 2026-10-12 / 最終確認 2026-10-12）→ 回避策: 一次（`www.anthropic.com/research`）を WebFetch で取得
-- Crypto Briefing（`cryptobriefing.com`）: ゲートウェイ拒否（WebFetch ENOTFOUND・`curl` 000。初出 2026-10-11 / 最終確認 2026-10-11）→ 回避策: WebSearch のスニペットで代替
+- Crypto Briefing（`cryptobriefing.com`）: ゲートウェイ拒否（WebFetch ENOTFOUND・`curl` 000。初出 2026-10-11 / 最終確認 2026-12-21）→ 回避策: WebSearch のスニペットで代替
 - Business Standard（`www.business-standard.com`）: ゲートウェイ拒否（WebFetch ENOTFOUND・`curl` 000。初出 2026-10-11 / 最終確認 2026-10-11）→ 回避策: WebSearch のスニペットで代替
 - The Japan Times（`www.japantimes.co.jp`）: ゲートウェイ拒否（WebFetch ENOTFOUND・`curl` 000。初出 2026-10-11 / 最終確認 2026-10-11）→ 回避策: WebSearch のスニペットで代替
 - Crunchbase News（`news.crunchbase.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED` → `curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-10-03 / 最終確認 2026-10-03）→ 回避策: WebSearch のスニペットで代替
