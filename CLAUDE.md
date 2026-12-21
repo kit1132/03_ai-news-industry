@@ -62,12 +62,16 @@ git push origin HEAD:main           # ← 必ず main に直接 push する
 2. `.last-check-state.md` を更新
 3. `IMPROVEMENT-BACKLOG.md` を更新（新規提案の起票・既出提案の回数更新・障害の最終確認日更新。`output-style.md` の改善メモ規定参照）
 4. `files.json` の配列先頭に新ファイルのパス（`digests/YYYY/MM/ai-news-YYYY-MM-DD.md`）を追加
-5. 新しく書いた出典 URL を `output-style.md`「出典 URL」（B-100）の手順で確かめる。404 は href を取り直すか「URL 未確認」にする。ゲートウェイ拒否や 403・429 は「確認できず」扱いにし、push は止めない
-6. 更新タグを検査する。終了コードが 0 でなければ push しない
+5. 01 の `QUALITY.md` を次で読み、§5 の手順どおりに7項目を確かめる。読めないときは生成を止めずに進め、`fetch-flow.md`「フォールバック発生時の記録ルール」と同じく台帳の「既知の取得障害」に記録する
+   ```
+   curl -fsS https://raw.githubusercontent.com/kit1132/01_ai-news-Master/main/QUALITY.md
+   ```
+6. 新しく書いた出典 URL を `output-style.md`「出典 URL」（B-100）の手順で確かめる。404 は href を取り直すか「URL 未確認」にする。ゲートウェイ拒否や 403・429 は「確認できず」扱いにし、push は止めない
+7. 更新タグを検査する。終了コードが 0 でなければ push しない
    ```
    python3 scripts/check-update-tags.py digests/YYYY/MM/ai-news-YYYY-MM-DD.md
    ```
-7. **`git push origin HEAD:main` で main に直接 push する**（上の絶対ルール参照。`IMPROVEMENT-BACKLOG.md` を含めること）
+8. **`git push origin HEAD:main` で main に直接 push する**（上の絶対ルール参照。`IMPROVEMENT-BACKLOG.md` を含めること）
 
 ## ルール参照
 
