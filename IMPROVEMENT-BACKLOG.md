@@ -19,6 +19,7 @@
 
 ## 既知の取得障害
 
+- EY（`www.ey.com`）: ゲートウェイ拒否（WebFetch ENOTFOUND → `curl` exit 56 / `CONNECT tunnel failed, response 403`、agent-proxy connect_rejected で分類。初出 2026-12-22 / 最終確認 2026-12-22）→ 回避策: WebSearch の検索結果抜粋で代替（Work Reimagined 2026 の数値。一次未読と明記）
 - Cognition（`cognition.com`）: ゲートウェイ拒否（WebFetch ENOTFOUND → `curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-20 / 最終確認 2026-12-20）→ 回避策: WebSearch の報道スニペット3系統で代替（Zellic・V12 の買収）
 - 矢野経済研究所（`www.yano.co.jp`）: ゲートウェイ拒否（WebFetch ENOTFOUND → `curl` HTTP コード `000`・agent-proxy の connect_rejected 403 で分類。初出 2026-12-19 / 最終確認 2026-12-19）→ 回避策: 47NEWS 配信のリリース見出しと ZDNET Japan の見出しで代替（国内生成AI／AIエージェント市場 2026年 1,790億3,000万円）
 - 富士通（`global.fujitsu`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-18 / 最終確認 2026-12-19）→ 回避策: WebSearch でプレスリリースの URL と日付（12/16）を特定し、数値はクラウド Watch・IT Leaders・EnterpriseZine の3系統一致で収録（12/19 catch-up）
@@ -166,7 +167,7 @@
 - Google News RSS（`news.google.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-08-26 / 最終確認 2026-10-11）→ 回避策: WebSearch で個別テーマごとに検索（ヘッドライン一覧としての定点機能は失われる）。⚠️ **`daily-sources.md`「最優先（日次ニュースソース）」の筆頭ソース**で、拒否の確認は本日が初。英語・日本語の2フィードに加え、同項が担っていた **TechCrunch / The Verge / ITmedia AI+ / テクノエッジ の `site:` 指定による間接取得経路も同時に失われた**。最優先ソースのゲートウェイ拒否はこれで8件目
 - Hacker News AI RSS（`hnrss.org`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-08-26 / 最終確認 2026-10-11）→ 回避策: なし（ポイント閾値付きの新着抽出は WebSearch で再現できず、定点として機能しない）。`daily-sources.md`「最優先」の登録ソースで、種別確定は本日が初 → 復旧（2026-10-15）
 - LangChain 公式ブログ（`www.langchain.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-08-26 / 最終確認 2026-08-26）→ 回避策: ZenML LLMOps Database ほかの二次で代替。Toyota North America の50超エージェント本番稼働の一次にあたり、削減率の算定根拠が未確認のまま残った
-- JetBrains リサーチブログ（`blog.jetbrains.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-08-26 / 最終確認 2026-08-26）→ 回避策: 複数の二次スニペットの突き合わせ。Developer Ecosystem Survey 2026 の一次にあたり、**二次1件が数値の母集団を取り違えていた**（B-005 に記録）
+- JetBrains リサーチブログ（`blog.jetbrains.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-08-26 / 最終確認 2026-12-22）→ 回避策: 複数の二次スニペットの突き合わせ。Developer Ecosystem Survey 2026 の一次にあたり、**二次1件が数値の母集団を取り違えていた**（B-005 に記録）
 - Bain & Company プレスリリース（`www.bain.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-08-26 / 最終確認 2026-08-26）→ 回避策: MarketScreener ほかの二次で代替。Anthropic との Global Premier 提携の一次にあたり、展開規模・契約条件が未確認のまま残った。⚠️ 同件は `claude.com/blog` の個別記事も **404**（一覧ページには表題が出るがスラッグが解決しない）
 - PR TIMES（`prtimes.jp`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-08-26 / 最終確認 2026-08-30）→ 回避策: ZDNET Japan ほかの二次で代替。⚠️ **本ホストは 2026-08-16 に `www.asia-quest.jp` の回避策として台帳に明記したホスト**であり、登録済みの回避策そのものが到達不可になった初の例にあたる。国内ベンダーのプレスリリースは本文にしか数値が無いことが多く、清水建設の事例も削減率が未確認のまま残った → 復旧（2026-12-13）: 許可ドメイン追加後に `curl` で本文を取得（生成AI キーワードページ）。WebFetch でも本文を取得（2026-12-14）
 - GitHub Trending 非公式RSS（`mshibanami.github.io`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-08-25 / 最終確認 2026-09-25）→ 回避策: WebSearch のスニペットで代替（ただしスター数・順位の鮮度が確認できず、実質的に定点として機能しない）。⚠️ **`daily-sources.md`「最優先（日次ニュースソース）」の登録ソースで、拒否の確認は本日が初**。これで最優先ソースのゲートウェイ拒否は7件目にあたり、`github.com/trending` 本体も含めて GitHub Trending の定点観測経路が1つも残っていない
