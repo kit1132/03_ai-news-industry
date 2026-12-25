@@ -15,13 +15,20 @@
 
 ## 提案中
 
-（2026-12-25 時点で提案中の案件は無い。新しい提案はここに追記する）
+（2026-12-26 時点で提案中の案件は無い。新しい提案はここに追記する）
 
 ## 既知の取得障害
 
+- ソウル経済（英語版）（`en.sedaily.com`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-26 / 最終確認 2026-12-26）→ 回避策: WebSearch の抜粋で代替（韓国関税庁の侵害。`www.gmanetwork.com` も同じ結果）
+- StepSecurity（`www.stepsecurity.io`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-26 / 最終確認 2026-12-26）→ 回避策: GitHub Advisory（WebFetch 可）と WebSearch の抜粋で代替（CVE-2026-85259。`hol.org`・`mlq.ai`・`adversa.ai` も同じ結果）
+- 国立情報学研究所 LLMC（`llmc.nii.ac.jp`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-26 / 最終確認 2026-12-26）→ 回避策: GIGAZINE で代替（LLM-jp-4.2）
+- Swallow LLM（`swallow-llm.github.io`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-26 / 最終確認 2026-12-26）→ 回避策: GIGAZINE で代替（GPT-OSS Swallow v0.2）
+- 新華網（`www.news.cn`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-26 / 最終確認 2026-12-26）→ 回避策: WebSearch の抜粋で代替（CNNIC の統計報告）
+- 共同通信PRワイヤー（`kyodonewsprwire.jp`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-26 / 最終確認 2026-12-26）→ 回避策: WebSearch の抜粋で代替（FutureBANK AI HUB）
+- PaperCut（`papercut.com`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-26 / 最終確認 2026-12-26）→ 回避策: WebSearch の抜粋で代替（12月のセキュリティ告知。未収録）
 - セキュリティ対策 Lab（`rocket-boys.co.jp`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-25 / 最終確認 2026-12-25）→ 回避策: WebSearch の抜粋で代替（KeepMIRAI・GaiXer の不正アクセス）
 - おたくま経済新聞（`otakuma.net`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-25 / 最終確認 2026-12-25）→ 回避策: WebSearch の抜粋で代替（KeepMIRAI の流出）
-- FIXER（`fixer.co.jp`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-25 / 最終確認 2026-12-25）→ 回避策: Google News RSS の見出しと WebSearch の抜粋で代替（GaiXer の不正アクセス第1報）
+- FIXER（`fixer.co.jp`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-25 / 最終確認 2026-12-26）→ 回避策: Google News RSS の見出しと WebSearch の抜粋で代替（GaiXer の不正アクセス第1報）
 - SOCRadar（`socradar.io`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-25 / 最終確認 2026-12-25）→ 回避策: WebSearch の抜粋で代替（ARTEX の調査）
 - CyberScoop（`cyberscoop.com`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-25 / 最終確認 2026-12-25）→ 回避策: WebSearch の抜粋で代替（同上）
 - Cloudflare 公式サイト（`www.cloudflare.com`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-25 / 最終確認 2026-12-25）→ 回避策: GIGAZINE と WebSearch の抜粋で代替（責任ある AI のページ）
@@ -175,7 +182,7 @@
 - KADOKAWA グループ ポータル（`group.kadokawa.co.jp`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-08-30 / 最終確認 2026-08-30）→ 回避策: 時事ドットコム・reskilling.com ほかの二次スニペットで代替。⚠️ **『AI白書2026』の統制実態調査（シャドーAI 管理職 46.5%・ガイドライン整備済みでも 46.9%）の一次プレスリリース**にあたり、ガイドライン未整備企業の比較値を確定できなかった。配信元の `prtimes.jp`（2026-08-26 から拒否）と転載の `trends.codecamp.jp` も同時に拒否で、**国内調査は一次・配信・転載の3経路がすべて塞がっている**
 - CodeCamp トレンド（`trends.codecamp.jp`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-08-30 / 最終確認 2026-08-30）→ 回避策: WebSearch のスニペットで代替。PR TIMES 配信の国内プレスリリース転載先
 - Axios（`www.axios.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-08-30 / 最終確認 2026-08-30）→ 回避策: WebSearch のスニペットで代替。⚠️ **本ホストは 2026-08-29 のダイジェストが Hugging Face 侵害報告書の出典として引いていたドメイン**で、引用実績のあるドメインが翌日に拒否へ転じた2例目（1例目は 2026-08-20 の `thehackernews.com`）
-- NBC News（`www.nbcnews.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-08-30 / 最終確認 2026-08-30）→ 回避策: WebSearch のスニペットで代替。Anthropic 対 国防総省の判決詳報の出典
+- NBC News（`www.nbcnews.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-08-30 / 最終確認 2026-12-26）→ 回避策: WebSearch のスニペットで代替。Anthropic 対 国防総省の判決詳報の出典
 - The Hill（`thehill.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-08-30 / 最終確認 2026-08-30）→ 回避策: WebSearch のスニペットで代替。同判決の憲法上の根拠（修正第1条・第5条）の出典
 - NOTUS（`www.notus.org`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-08-30 / 最終確認 2026-08-30）→ 回避策: WebSearch のスニペットで代替。同判決の法廷取材記事の出典
 - CourtListener RECAP ストレージ（`storage.courtlistener.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-08-30 / 最終確認 2026-08-30）→ 回避策: なし（判決文の一次 PDF は取得不可・手動確認推奨）。⚠️ **裁判所文書の一次全文を無償公開するプラットフォーム**で、訴訟が主題になる項目では最終手段にあたる。本日は Rita Lin 判事の59ページ判断（`gov.uscourts.cand.465515.135.0.pdf`）に到達できず、認定の範囲・命令の文言をすべて二次スニペットの突き合わせで構成した。`www.sec.gov`（2026-08-27 から拒否）と同じく、**一次公文書のプラットフォームが塞がる**類型の2件目
