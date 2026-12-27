@@ -15,17 +15,24 @@
 
 ## 提案中
 
-（2026-12-27 時点で提案中の案件は無い。新しい提案はここに追記する）
+（2026-12-28 時点で提案中の案件は無い。新しい提案はここに追記する）
 
 ## 既知の取得障害
 
+- Mistral（`mistral.ai`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-28 / 最終確認 2026-12-28）→ 回避策: WebSearch の抜粋で代替（Vibe の侵入。`docs.mistral.ai`・`help.mistral.ai`・`trust.mistral.ai`・`status.mistral.ai` も同じ結果）
+- 仏 AI メディア（`www.actuia.com`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-28 / 最終確認 2026-12-28）→ 回避策: WebSearch の抜粋で代替（Vibe の侵入。`fuitesinfos.fr`・`www.dpo-partage.fr`・`aroundprague.cz` も同じ結果。`casrai.org` は WebFetch で `ENOTFOUND`）
+- Docker 公式文書（`docs.docker.com`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-28 / 最終確認 2026-12-28）→ 回避策: GitHub のリリース（WebFetch 可）で代替（CVE-2026-136998）
+- CVE・NVD の API（`cveawg.mitre.org`・`services.nvd.nist.gov`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-28 / 最終確認 2026-12-28）→ 回避策: WebSearch の抜粋で代替（`nvd.nist.gov`・`cvefeed.io`・`www.jetbrains.com` も同じ結果）
+- Endor Labs（`www.endorlabs.com`）: ゲートウェイ拒否（WebFetch `ENOTFOUND`。初出 2026-12-28 / 最終確認 2026-12-28）→ 回避策: WebSearch の抜粋で代替（CVE-2026-136998 の発見元）
+- Caixin の報道の転載元（`dailypioneer.com`・`ceoeconomy.com`・`dealroom.co`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-28 / 最終確認 2026-12-28）→ 回避策: WebSearch の抜粋で代替（中国の決済企業への攻撃。`www.caixinglobal.com`・`www.scmp.com` も同じ結果）
+- Codex の利用枠リセットの報道（`thewincentral.com`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-28 / 最終確認 2026-12-28）→ 回避策: WebSearch の抜粋で代替（`codexresets.com` も同じ結果。`sysnote.net`・`newscrawler.org` は WebFetch で `ENOTFOUND`）
 - Bun（`bun.com`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-27 / 最終確認 2026-12-27）→ 回避策: GitHub のリリース（WebFetch 可）と WebSearch の抜粋で代替（Bun 1.5。`bun.sh` も同じ結果）
 - ニューヨーク州知事室（`governor.ny.gov`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-27 / 最終確認 2026-12-27）→ 回避策: TechCrunch の記事で代替（RAISE Act。`dfs.ny.gov`・`www.nysenate.gov` も同じ結果）
 - Gothamist（`gothamist.com`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-27 / 最終確認 2026-12-27）→ 回避策: WebSearch の抜粋で代替（RAISE Act の発効）
 - 米法律事務所の解説（`www.akerman.com`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-27 / 最終確認 2026-12-27）→ 回避策: WebSearch の抜粋で代替（イリノイ州 SB 315。`www.dwt.com`・`www.lw.com`・`www.wiley.law`・`www.mofo.com`・`www.skadden.com`・`www.ilga.gov` も同じ結果）
 - Breach News（`breachnews.com`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-27 / 最終確認 2026-12-27）→ 回避策: WebSearch の抜粋で代替（Orlando Health。`www.orlandohealth.com`・`chiefhealthcareexecutive.com`・`www.healthcareitnews.com` も同じ結果）
 - Science（`www.science.org`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-27 / 最終確認 2026-12-27）→ 回避策: The Decoder の記事で代替（医療助言の研究。`www.nature.com` も同じ結果）
-- Epoch AI（`epoch.ai`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-27 / 最終確認 2026-12-27）→ 回避策: なし（手元で動くモデルの性能差の分析。未収録）
+- Epoch AI（`epoch.ai`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-27 / 最終確認 2026-12-28）→ 回避策: なし（手元で動くモデルの性能差の分析。未収録）
 - CNET Japan（`japan.cnet.com`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-27 / 最終確認 2026-12-27）→ 回避策: Google News RSS の見出しと WebSearch の抜粋で代替（Codex の利用枠リセット）
 - LOGISTICS TODAY（`www.logi-today.com`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-27 / 最終確認 2026-12-27）→ 回避策: WebSearch の抜粋で代替（サカタのタネ。`it.impress.co.jp` も同じ結果。未収録）
 - ソウル経済（英語版）（`en.sedaily.com`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-26 / 最終確認 2026-12-26）→ 回避策: WebSearch の抜粋で代替（韓国関税庁の侵害。`www.gmanetwork.com` も同じ結果）
