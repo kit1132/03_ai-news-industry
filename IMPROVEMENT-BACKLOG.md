@@ -15,10 +15,13 @@
 
 ## 提案中
 
-（2026-12-31 時点で提案中の案件は無い。新しい提案はここに追記する）
+（2027-01-01 時点で提案中の案件は無い。新しい提案はここに追記する）
 
 ## 既知の取得障害
 
+- 米 NIST・NSA・CISA（`csrc.nist.gov`・`www.nist.gov`・`www.nsa.gov`・`www.cisa.gov`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2027-01-01 / 最終確認 2027-01-01）→ 回避策: The Decoder の記事と Cloud Security Alliance の GitHub issue（WebFetch 可）で代替（P-256・Ed25519 の廃止日程。`postquantum.com` も同じ結果）
+- 米バージニア州と地元メディア（`www.governor.virginia.gov`・`virginiamercury.com`・`www.wdbj7.com`・`www.nbcwashington.com`・`www.insurancejournal.com`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2027-01-01 / 最終確認 2027-01-01）→ 回避策: WebSearch の抜粋で代替（非常事態宣言）
+- Digg・TweakTown・ZDNET・Gizmodo（`digg.com`・`www.tweaktown.com`・`www.zdnet.com`・`gizmodo.com`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2027-01-01 / 最終確認 2027-01-01）→ 回避策: WebSearch の抜粋と Hacker News（`curl` 200）で代替（Codex の差分送信ほか。`reclaimthenet.org` も同じ結果）
 - Google Jules（`jules.google`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-31 / 最終確認 2026-12-31）→ 回避策: WebSearch の抜粋で代替（Jules の終了）
 - Phoenix Security・Cloud Security Alliance（`phoenix.security`・`labs.cloudsecurityalliance.org`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-31 / 最終確認 2026-12-31）→ 回避策: npm の登録情報（`registry.npmjs.org` は `curl` 200）と GitHub（WebFetch 可）で代替（CVE-2026-81735。`ledger.coherentanalytics.io`・`ai.lounge.ai`・`dev.to` も同じ結果）
 - 韓国政府の発表（`www.korea.kr`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-31 / 最終確認 2026-12-31）→ 回避策: The Decoder の記事で代替（AI エージェントの電話の指針）
@@ -89,12 +92,12 @@
 - 富士通（`global.fujitsu`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-18 / 最終確認 2026-12-19）→ 回避策: WebSearch でプレスリリースの URL と日付（12/16）を特定し、数値はクラウド Watch・IT Leaders・EnterpriseZine の3系統一致で収録（12/19 catch-up）
 - Grafana Labs（`grafana.com`）: ゲートウェイ拒否（WebFetch ENOTFOUND → `curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-14 / 最終確認 2026-12-14）→ 回避策: Publickey の記事と Hugging Face のモデルカード（`huggingface.co/grafanalabs/o11y-1-flash`）で代替
 - LINE WORKS（`line-works.com`）: ゲートウェイ拒否（WebFetch ENOTFOUND → `curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-13 / 最終確認 2026-12-13）→ 回避策: WebSearch の公式告知スニペットで代替（AiStudio の新料金プラン）
-- Tom's Hardware（`www.tomshardware.com`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-13 / 最終確認 2026-12-13）→ 回避策: なし（SpaceX Colossus 3 の元記事。TLDR AI の要約1系統しか無く、採録を見送った）
+- Tom's Hardware（`www.tomshardware.com`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-12-13 / 最終確認 2027-01-01）→ 回避策: なし（SpaceX Colossus 3 の元記事。TLDR AI の要約1系統しか無く、採録を見送った）
 - Sakana AI（`sakana.ai`）: ゲートウェイ拒否（WebFetch ENOTFOUND → `curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-11-29 / 最終確認 2026-11-29）→ 回避策: WebSearch の報道スニペットで代替（Namazu Small）
 - Linux Foundation（`www.linuxfoundation.org`）: ゲートウェイ拒否（`curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-11-29 / 最終確認 2026-11-29）→ 回避策: WebSearch の報道スニペットで代替（OSS への生成AIの影響調査）
 - Google Developers（`developers.google.com`）: ゲートウェイ拒否（WebFetch ENOTFOUND → `curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-11-26 / 最終確認 2026-11-29）→ 回避策: Publickey の紹介記事を WebFetch で代替（Google Workspace MCP サーバー・CLI の正式版化。一次の GA 表記と REST API からの移行期限は未確認）
 - Sierra（`sierra.ai`）: ゲートウェイ拒否（WebFetch ENOTFOUND → `curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-11-24 / 最終確認 2026-11-24）→ 回避策: WebSearch の報道スニペットで代替（シリーズF）
-- The Hacker News（`thehackernews.com`）: ゲートウェイ拒否（WebFetch ENOTFOUND → `curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-11-25 / 最終確認 2026-12-31）→ 回避策: WebSearch の報道スニペットで代替（Amazon ARTEX 報告）
+- The Hacker News（`thehackernews.com`）: ゲートウェイ拒否（WebFetch ENOTFOUND → `curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-11-25 / 最終確認 2027-01-01）→ 回避策: WebSearch の報道スニペットで代替（Amazon ARTEX 報告）
 - 9to5Mac（`9to5mac.com`）: ゲートウェイ拒否（WebFetch ENOTFOUND → `curl` HTTP コード `000` で分類。初出 2026-11-21 / 最終確認 2026-11-21）→ 回避策: WebSearch のスニペットで代替（ChatGPT Dots の Plus 試験提供・Business Standard 開放）
 - Dragos（`www.dragos.com`）: ゲートウェイ拒否（WebFetch ENOTFOUND → `curl` HTTP コード `000` で分類。初出 2026-11-23 / 最終確認 2026-11-23）→ 回避策: The Decoder の報道で代替（AI 推論プロバイダーのカナリアトークン調査）
 - Vercel（`vercel.com`）: ゲートウェイ拒否（WebFetch ENOTFOUND → `curl` HTTP コード `000` で分類。初出 2026-11-23 / 最終確認 2026-12-23）→ 回避策: TLDR AI の要約で代替（eve 1.0）
@@ -127,7 +130,7 @@
 - Notebookcheck（`www.notebookcheck.net`）: ゲートウェイ拒否（WebFetch ENOTFOUND → `curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-10-20 / 最終確認 2026-10-20）→ 回避策: WebSearch のスニペットと GIGAZINE の引用で代替（OpenCode 侵害の被害額）
 - Carly（`usecarly.com`）: ゲートウェイ拒否（WebFetch ENOTFOUND → `curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-10-14 / 最終確認 2026-10-14）→ 回避策: WebSearch のスニペットで代替（Meta Muse Wonder）
 - Technology.org（`www.technology.org`）: ゲートウェイ拒否（WebFetch ENOTFOUND → `curl` exit 56 で分類。初出 2026-10-14 / 最終確認 2026-10-14）→ 回避策: WebSearch のスニペットで代替
-- Yahoo Tech（`tech.yahoo.com`）: ゲートウェイ拒否（WebFetch ENOTFOUND → `curl` exit 56 で分類。初出 2026-10-14 / 最終確認 2026-12-29）→ 回避策: WebSearch のスニペットで代替
+- Yahoo Tech（`tech.yahoo.com`）: ゲートウェイ拒否（WebFetch ENOTFOUND → `curl` exit 56 で分類。初出 2026-10-14 / 最終確認 2027-01-01）→ 回避策: WebSearch のスニペットで代替
 - a16z（`a16z.com`）: ゲートウェイ拒否（WebFetch ENOTFOUND → `curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-10-11 / 最終確認 2026-10-11）→ 回避策: WebSearch のスニペットで代替（Top 100 第7版）
 - Al Jazeera（`www.aljazeera.com`）: ゲートウェイ拒否（WebFetch ENOTFOUND・`curl` 000。初出 2026-10-11 / 最終確認 2026-10-11）→ 回避策: WebSearch のスニペットで代替
 - Substack 配信のニュースレター（`riorundown.substack.com`）: ゲートウェイ拒否（WebFetch ENOTFOUND → `curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-10-12 / 最終確認 2026-10-12）→ 回避策: WebSearch のスニペットで代替
@@ -163,7 +166,7 @@
 - Orca Security ブログ（`orca.security`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-09-14 / 最終確認 2026-09-14）→ 回避策: WebSearch のスニペットで代替。⚠️ **AI エージェントのスキル・マーケットプレイスにおける供給網攻撃の一次レポートにあたる**（本日のハイライト2）。走査件数・偽スキルの到達数・詐称されたベンダー名をすべて二次で構成した
 - Upstarts Media（`www.upstartsmedia.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-09-14 / 最終確認 2026-09-14）→ 回避策: WebSearch のスニペットで代替。Accomplish による Claude Code / Codex / Cursor のサンドボックス漏れ指摘の出典で、ベンダー別の修正所要日数が読めなかった（本日は採録を見送った）
 - Simon Willison ブログ（`simonwillison.net`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-09-14 / 最終確認 2026-09-14）→ 回避策: WebSearch のスニペットで代替。OpenAI エージェントの RubyGems 攻撃レポートの紹介記事で、原レポートへの導線にあたる
-- AI Weekly（`aiweekly.co`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-09-14 / 最終確認 2026-09-26）→ 回避策: WebSearch のスニペットで代替。AIR の偽スキル実験（26,000エージェント到達）の詳報の出典
+- AI Weekly（`aiweekly.co`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-09-14 / 最終確認 2027-01-01）→ 回避策: WebSearch のスニペットで代替。AIR の偽スキル実験（26,000エージェント到達）の詳報の出典
 - Daily Security Review（`dailysecurityreview.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-09-14 / 最終確認 2026-09-14）→ 回避策: WebSearch のスニペットで代替。同じく AIR の偽スキル実験の詳報の出典
 - TechRadar Pro（`www.techradar.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-09-14 / 最終確認 2026-12-31）→ 回避策: WebSearch のスニペットで代替。Anthropic Mythos の第三者ベンダー環境経由の不正アクセスの詳報の出典（当該事案は2026年4月発生の既往と判明したため本日は採録せず）
 - BNN Bloomberg（`www.bnnbloomberg.ca`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-09-14 / 最終確認 2026-09-14）→ 回避策: WebSearch のスニペットで代替。RubyGems 攻撃の WSJ 初報を受けた詳報の出典
@@ -178,7 +181,7 @@
 - Accenture ニュースルーム（`newsroom.accenture.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-09-09 / 最終確認 2026-09-09）→ 回避策: WebSearch のスニペットで代替。⚠️ **同部門の一次プレスリリースにあたり、詳報の `www.hpcwire.com` と同時に塞がったため、FDE 1,000名・Google Cloud 有資格者 約5万人・YouTube 事例（AHT 37%削減・顧客感情 11%改善）をすべて二次スニペットで構成した。** 大手SIer の一次発表が到達不能になった初例で、**エンタープライズ導入事例の定量成果は本リポジトリの最重要関心にあたる**ため影響が大きい
 - OfficeChai（`officechai.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-09-09 / 最終確認 2026-12-13）→ 回避策: WebSearch のスニペットで代替。Similarweb 8月分シェアの詳報の出典
 - Anthropic CDN（`www-cdn.anthropic.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-09-09 / 最終確認 2026-09-09）→ 回避策: WebSearch のスニペットで代替。⚠️ **Anthropic が公開する PDF（論文・技術レポート）の配信ホスト**で、フェルマーの最終定理の Lean 形式化レポートの全文にあたる。`www.anthropic.com` の拒否・`claude.com/research/` の404と合わせ、**Anthropic の研究発表は本文・PDF とも到達手段が無い**
-- X（`x.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-09-09 / 最終確認 2026-12-29）→ 回避策: **WebSearch の結果タイトルに投稿本文が全文含まれるため、数値の読み取りは可能**。⚠️ **本ホストは「本文に到達できないが取得はできる」初の事例**にあたる。Similarweb の月次 Gen AI トラフィックシェアは同社公式アカウントの投稿が発信元で、本日はこの経路で8月分を確定させた（B-035 に分離して起票）。`fetch-flow.md`「403 を記録する前の判定順序」は到達可否と取得可否を同一視しているが、**本件は両者が分離する類型**である
+- X（`x.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-09-09 / 最終確認 2027-01-01）→ 回避策: **WebSearch の結果タイトルに投稿本文が全文含まれるため、数値の読み取りは可能**。⚠️ **本ホストは「本文に到達できないが取得はできる」初の事例**にあたる。Similarweb の月次 Gen AI トラフィックシェアは同社公式アカウントの投稿が発信元で、本日はこの経路で8月分を確定させた（B-035 に分離して起票）。`fetch-flow.md`「403 を記録する前の判定順序」は到達可否と取得可否を同一視しているが、**本件は両者が分離する類型**である
 - IDC（`www.idc.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-09-08 / 最終確認 2026-09-28）→ 回避策: WebSearch のスニペットで代替（本文取得は不可）。⚠️ 2026-09-17 に `www.idc.com/resource-center/blog/` 配下へ WebFetch を試行し `EGRESS_BLOCKED` を再確認した。同日の検索面には「2026年 国内AIインフラ投資は8,000億円超・3年で7倍」「推論が主導する競争軸の転換」という新しい見出しが出ていたが、本文も公表日も確認できず数値を採録できなかった。⚠️ **`daily-sources.md`「高優先」枠に登録済みの定点ソース**であり、`www.idc.com/jp`（IDC Japan）も同一ホストのため同時に到達不可。国内 AI 市場予測・AI インフラ投資額の**公表日を一次で確認する手段が無い**状態になっている
 - Google サポート（`support.google.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-09-08 / 最終確認 2026-09-08）→ 回避策: WebSearch のスニペットで代替。Gemini Notebook の compute ベース利用上限（9/2 展開開始）のヘルプ記事が読めず、消費要因・回復間隔はすべて二次の一致で構成した。`blog.google` も同時に拒否のため一次経路が2つとも塞がっている
 - NVIDIA 公式ブログ（`blogs.nvidia.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-09-07 / 最終確認 2026-09-07）→ 回避策: WebSearch のスニペットで代替（本文取得は不可）。⚠️ **Hugging Face 買収（$12.93B・9/3 発表）の一次告知にあたる。** 本ホストは下の広範403行にドメイン名としては入っていたが、**ゲートウェイ拒否として種別を実測確定したのは本日が初**。`nvidianews.nvidia.com` / `investor.nvidia.com` が既に拒否のため、**Nvidia の一次発表に到達する経路は3本ともすべて塞がった**
@@ -201,7 +204,7 @@
 - Engadget（`www.engadget.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-08-31 / 最終確認 2026-12-31）→ 回避策: WebSearch のスニペットで代替。OpenAI の Cursor 契約打ち切りと Sony / Warner の Anthropic 提訴の両方で詳報の出典
 - XenoSpectrum（`xenospectrum.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-08-31 / 最終確認 2026-08-31）→ 回避策: WebSearch のスニペットで代替。Cursor 遮断後の BYO API キーの扱いを扱う唯一の記事だったが本文に到達できず、当該論点は未確定のまま
 - gihyo.jp（`gihyo.jp`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-08-31 / 最終確認 2026-08-31）→ 回避策: WebSearch のスニペットで代替。Zed Delta の詳報の出典。⚠️ 国内の開発者向け一次に近い媒体で、`www.publickey1.jp` が既に拒否のため国内開発ツール系の本文取得手段がさらに減った
-- BleepingComputer（`www.bleepingcomputer.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-08-31 / 最終確認 2026-12-31。10-10 は WebFetch ENOTFOUND）→ 回避策: WebSearch のスニペットで代替。Claude Code 週次上限改定の詳報の出典
+- BleepingComputer（`www.bleepingcomputer.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-08-31 / 最終確認 2027-01-01。10-10 は WebFetch ENOTFOUND）→ 回避策: WebSearch のスニペットで代替。Claude Code 週次上限改定の詳報の出典
 - DevOps.com（`devops.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-08-31 / 最終確認 2026-08-31）→ 回避策: WebSearch のスニペットで代替。Claude Code 上限改定の「9/1 と 9/14 の違い」を扱う記事
 - Startup Fortune（`startupfortune.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-08-31 / 最終確認 2026-08-31）→ 回避策: WebSearch のスニペットで代替
 - Notebookcheck（`www.notebookcheck.net`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-08-31 / 最終確認 2026-08-31）→ 回避策: WebSearch のスニペットで代替。⚠️ **2026-08-30 の DALL·E GPT 終了で出典に使ったホストで、翌日に拒否へ転じた**
@@ -280,7 +283,7 @@
 - DeepSeek API Docs（`api-docs.deepseek.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED` → `curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-08-09 / 最終確認 2026-08-22。⚠️ 2026-08-18〜08-22 の5日連続で**値上げ発効後**の確認を試みたが依然拒否で、課金区分別の新単価を一次で確定できていない）→ 回避策: WebSearch のスニペットで代替。**予告済みの「大幅値上げ」の実施を検知する唯一の一次ソース**であり、`daily-sources.md`「モデル API 料金」の対象を主要3社から広げる際の登録先にもあたるため、許可リスト追加の優先候補に挙げる
 - VentureBeat（`venturebeat.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED` → `curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-08-10 / 最終確認 2026-10-14）→ 回避策: WebSearch のスニペットで代替。⚠️ **`daily-sources.md`「最優先（日次ニュースソース）」の登録ソース**で、下の広範403行にドメイン名としては入っていたが**種別をゲートウェイ拒否として実測確定したのは本日が初**。VB Pulse 調査（企業リーダー573名・n 別の内訳）の一次記事の出典であり、許可リスト追加の候補に含める → 復旧（2026-10-17。RSS `venturebeat.com/category/ai/feed/` を WebFetch で取得できた。ただしフィードの最新項目は 8/27 で、`lastBuildDate` だけが 10/16 に進んでいる。到達性は戻ったが内容は更新されていない。B-045 参照）
 - The Decoder（`the-decoder.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED` → `curl` exit 56 で分類。初出 2026-08-10 / 最終確認 2026-10-10）→ 回避策: WebSearch のスニペットで代替。⚠️ **`daily-sources.md`「最優先（日次ニュースソース）」の登録ソース**で、下の広範403行には「`the-decoder.com` フィード」として入っていたが、**トップページを含めた種別確定は本日が初**。許可リスト追加の候補に含める → 復旧（2026-10-16）
-- The Next Web（`thenextweb.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED` → `curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-09-30 / 最終確認 2026-12-31・ENOTFOUND）→ 回避策: WebSearch のスニペットで代替（ChatGPT Pro 200 利用枠半減の数値を Engadget・Android Headlines の報道と突き合わせて確認）
+- The Next Web（`thenextweb.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED` → `curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-09-30 / 最終確認 2027-01-01・ENOTFOUND）→ 回避策: WebSearch のスニペットで代替（ChatGPT Pro 200 利用枠半減の数値を Engadget・Android Headlines の報道と突き合わせて確認）
 - PYMNTS（`www.pymnts.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED`。初出 2026-09-22 / 最終確認 2026-09-22）→ 回避策: WebSearch のスニペットで代替。⚠️ 主要3社による AI 標準化団体の構想について「OpenAI が正式に確認した」と報じた記事の本文が読めず、**確認の有無と日付を確定できなかった**ため当該案件を不採録にした。決算・料金・ビジネスモデル系の二次媒体として今後も参照しうる
 - Rippling ブログ（`www.rippling.com`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED` → `curl` exit 56 で分類。初出 2026-08-10 / 最終確認 2026-08-10）→ 回避策: WebSearch のスニペットで代替。AI Spend Console の一次告知（社内トークン支出の実数）の出典
 - JDLA（`www.jdla.org`）: ゲートウェイ拒否（WebFetch `EGRESS_BLOCKED` → `curl` exit 56 / `CONNECT tunnel failed, response 403` で分類。初出 2026-08-10 / 最終確認 2026-08-10）→ 回避策: WebSearch のスニペットと取得企業のプレスリリースで代替。C認証の一次プレスリリースと制度ページの出典で、B-023 で定点ソース化を提案しているため許可リスト追加の優先候補に挙げる → 復旧（2026-12-13）: 許可ドメイン追加後に `curl` で本文を取得（RSS）。WebFetch でも本文を取得（2026-12-14）
